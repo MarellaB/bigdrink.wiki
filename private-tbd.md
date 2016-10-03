@@ -6,7 +6,7 @@ This is a namespace that you own, this will force anyone downloading your recipe
   name it whatever you would like, so long as that name is not taken in your own
   namespace.
 
-This must be your github profile name, as this will be used to find the module in
+This must be your github profile name, as this will be used to find the recipe in
   your public repositories.
 
 Note that this does not allow you to use private repositories! Nor does it stop
@@ -18,6 +18,9 @@ Note that this does not allow you to use private repositories! Nor does it stop
 This allows the namespace to be less cluttered. Allowing people who want to help
   grow the community differ there projects from those who simply need the convenience
   of the system.
+
+This also allows you to better keep track of personal gulp files, if for example
+  you have specific needs for projects, that maybe don't fit other people's needs.
 
 ## Can I use a private repository now?
 No, private repositories still will not work with TBD simply due to the fact that
