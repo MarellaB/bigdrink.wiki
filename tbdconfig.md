@@ -57,11 +57,11 @@ Also used when displaying your recipe on TBD (If *public-namespace*).
 ## Example
 
     recipe.exports = {
+      display-name: 'My Epic Gulpfile',
+      display-developer: 'somebody',
+      description: 'This is everything my incredible gulp file does. Which is everything!',
       version: '1.3.2',
       last-updated: '05-05-16',
-      display-developer: 'somebody',
-      display-name: 'My Epic Gulpfile',
-      description: 'This is everything my incredible gulp file does. Which is everything!',
       commands: {
         'publish': 'Uglify and concat all files, and prepare for deploy',
         'clean': 'Lint and organize JS files',
