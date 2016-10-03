@@ -23,7 +23,7 @@ Not only that, but you can also keep your own gulp files for use, say your proje
   need a very specific build process, certain things need run first, individual
   modules need installed both globally and locally, etc. TBD lets you write that
   once, and use it across as many projects as you'd like. See
-  [private-tbd](https://github.com/MarellaB/bigdrink/wiki/public-tbd) for details.
+  [private-tbd](https://github.com/MarellaB/bigdrink/wiki/private-tbd) for details.
 
 ## How do I install TBD?
 We are on npm, so just type " *npm install -g tbd-cli* " in the terminal and you are
