@@ -1,1 +1,1 @@
-Welcome to the bigdrink wiki!
+Welcome to the big drink wiki!
