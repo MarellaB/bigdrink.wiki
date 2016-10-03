@@ -1,70 +1,79 @@
 # TBDCONFIG FILE
 
 ## Notes
-This file is required for all TBD modules, or they will be ignored!
+This file is required for all TBD recipes, or they will be ignored!
 
 ## What it does
 The config file is what tells TBD what to do when installing your gulpfile.
 
-Also used when displaying your module on TBD (If *public-namespace*).
+Also used when displaying your recipe on TBD (If *public-namespace*).
 
 ## Commands
 - public-namespace
-    - If the module should be able to be found without the "@username" surname.
-    - Useful for private modules.
-    - Does not hide your module, simply makes it not appear on TBD, and allows
+    - If the recipe should be able to be found without the "@username" surname.
+    - Useful for private recipes.
+    - Does not hide your recipe, simply makes it not appear on TBD, and allows
       you to use names which already exist in the public namespace.
     - Defaults to true if empty.
-    - This will not affect the functionality of your module.
-- run-before
-    - If the install script should be run before or after the file is installed.
-    - Defaults to false if empty.
-    - This will affect the functionality of your module.
-- runtime
-    - What commands need to be executed for your module.
-    - Ignored if empty
-    - This will affect the functionality of your module.
+    - This will not affect the functionality of your recipe.
+- commands
+    - All commands that can be called in the recipe.
+    - Object notation: {'command': 'Short Description'}
+    - These are not all tasks, only what the user SHOULD call when necessary.
+    - Not required, but recommended for multi-purpose files.
+    - This will not affect the functionality of your recipe.
 - version
     - Used to determine when a new version should be downloaded when checking.
     - Does not update automatically!
-    - This will affect the functionality of your module.
+    - This will affect the functionality of your recipe.
 - last-updated
-    - When a module was last pushed to github.
-    - This will not affect the functionality of your module.
+    - When a recipe was last pushed to github.
+    - This will not affect the functionality of your recipe.
 - display-developer
     - Your github username.
     - Used to allow you to be linked with your work when downloaded.
-    - This is required for all modules.
-    - This will not affect the functionality of your module.
+    - This is required for all recipes.
+    - This will not affect the functionality of your recipe.
 - display-name
-    - The name of your module.
-    - This is required for all modules.
-    - No modules can have the same name, if the same name is found, TBD will check
-      first commit date and pick the oldest module.
-    - This will not affect the functionality of your module.
+    - The name of your recipe.
+    - This is required for all recipes.
+    - No recipes can have the same name, if the same name is found, TBD will check
+      first commit date and pick the oldest recipe.
+    - This will not affect the functionality of your recipe.
 - description
-    - The description of what your module does.
+    - The description of what your recipe does.
     - Keep it short and sweet.
-    - This is required for all modules.
-    - This will not affect the functionality of your module.
-- requirements
-    - The npm modules that are required for your module to run.
-    - All modules are assumed to be the newest version.
-    - This will affect the functionality of your module.
+    - This is required for all recipes.
+    - This will not affect the functionality of your recipe.
+- requirements-local
+    - The local npm modules that are required for your recipe to run.
+    - All recipes are assumed to be the newest version.
+    - This will affect the functionality of your recipe.
+- requirements-global
+    - The global npm modules that are required for your recipe to run.
+    - All recipes are assumed to be the newest version.
+    - This will affect the functionality of your recipe.
 
 ## Example
 
-    module.exports = {
-      run-before: true,
-      runtime: 'gulp init && gulp watch',
+    recipe.exports = {
       version: '1.3.2',
       last-updated: '05-05-16',
       display-developer: 'somebody',
       display-name: 'My Epic Gulpfile',
       description: 'This is everything my incredible gulp file does. Which is everything!',
-      requirements: [
+      commands: {
+        'publish': 'Uglify and concat all files, and prepare for deploy',
+        'clean': 'Lint and organize JS files',
+        'coffee': 'Run normal, but with coffee compilation'
+      },
+      requirements-local: [
         gulp-sass,
         gulp-uglify,
         gulp-util
+      ],
+      requirements-global: [
+        gulp,
+        browserify
       ]
     }
